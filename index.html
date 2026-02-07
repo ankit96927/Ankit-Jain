@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Management System - Complete Google Sheets Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --primary-dark: #0a3659;
+            --primary-light: #1a5f9a;
+            --accent: #e67e22;
+            --accent-light: #f39c12;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --bg-primary: #fafbfc;
+            --bg-secondary: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --border: #e1e8ed;
+            --shadow: rgba(15, 76, 129, 0.08);
+            --shadow-lg: rgba(15, 76, 129, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+        .footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            margin-top: auto;
+        }
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #fafbfc 0%, #f0f4f8 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .setup-banner {
+            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+            cursor: pointer;
+        }
+
+        .setup-banner:hover {
+            background: linear-gradient(135deg, #d35400 0%, #e67e22 100%);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+
+        .footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            margin-top: auto;
+        }
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .view {
+            flex: 1;
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 500;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: white;
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-indicator.disconnected {
+            background: var(--danger);
+            animation: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Login View */
+        .login-container {
+            max-width: 500px;
+            margin: 5rem auto;
+            background: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow-lg);
+        }
+
+        .login-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--shadow-lg);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .card-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--bg-primary);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-section {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .form-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: rgba(39, 174, 96, 0.1);
+            border: 2px solid var(--success);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(231, 76, 60, 0.1);
+            border: 2px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .alert-info {
+            background: rgba(15, 76, 129, 0.1);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.875rem 1.75rem;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-tab:hover {
+            background: var(--bg-primary);
+            color: var(--primary);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .admin-tab {
+            display: none;
+        }
+
+        .admin-tab.active {
+            display: block;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'DM Serif Display', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-primary);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-view {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success {
+            background: rgba(39, 174, 96, 0.2);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .badge-info {
+            background: rgba(15, 76, 129, 0.2);
+            color: var(--primary);
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px var(--shadow);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+
+        .filter-bar .form-group {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 0;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .modal-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .btn-close {
+            background: transparent;
+            border: none;
+            font-size: 2rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close:hover {
+            background: var(--bg-primary);
+            color: var(--danger);
+        }
+
+        .detail-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .login-container {
+                margin: 2rem auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+            }
+
+            .filter-bar .form-group {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Setup Banner -->
+    <div class="setup-banner" id="setupBanner" onclick="showSetupModal()">
+        ⚙️ Click here to configure Google Sheets connection
+    </div>
+
+    <!-- Header -->
+    <div class="header hidden" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo-container">
+                    <img src="data:image/jpeg;base64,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" class="logo-img" alt="IIST Logo">
+                    <img src="data:image/jpeg;base64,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" class="logo-img" alt="IIST Logo">
+                </div>
+                <div class="logo">Research Hub</div>
+            </div>
+            <div class="connection-status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">Checking...</span>
+                <span id="autoSyncStatus" style="margin-left: 0.5rem; opacity: 0.8; font-size: 0.75rem;"></span>
+            </div>
+            <div class="user-info">
+                <div class="user-badge" id="userRole"></div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Setup Modal -->
+    <div class="modal" id="setupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🔧 Google Sheets Setup</h2>
+                <button class="btn-close" onclick="closeSetupModal()">&times;</button>
+            </div>
+            <div class="alert alert-info">
+                <strong>Quick Setup:</strong> Paste your Google Apps Script Web App URL below
+            </div>
+            <div class="form-group">
+                <label>Web App URL</label>
+                <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+            <button class="btn btn-primary btn-full" onclick="saveScriptUrl()">Save & Test Connection</button>
+            <div style="margin-top: 1.5rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+                Need detailed setup instructions? Open <strong>google-sheets-visual-guide.html</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login View -->
+    <div class="view active" id="loginView">
+        <div class="login-container">
+            <h1 class="login-title">Welcome Back</h1>
+            <p class="login-subtitle">Sign in to Research Management System</p>
+            <div id="loginAlert"></div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>User Type</label>
+                    <select id="loginUserType" required>
+                        <option value="">Select User Type</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="admin">Admin</option>
+                        <option value="superadmin">Super Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Sign In</button>
+            </form>
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid var(--border); font-size: 0.85rem; color: var(--text-secondary); text-align: center;">
+                <strong>Demo Credentials:</strong><br>
+                Faculty: faculty1 / pass123<br>
+                Admin: admin1 / admin123<br>
+                Super Admin: superadmin / super123
+            </div>
+        </div>
+    </div>
+
+    <!-- Faculty View -->
+    <div class="view" id="facultyView">
+        <div class="container">
+            <!-- Faculty Navigation Tabs -->
+            <div class="nav-tabs" style="margin-bottom: 2rem; display: flex; gap: 1rem; border-bottom: 2px solid #e0e0e0;">
+                <button class="nav-tab active" onclick="showFacultyTab('submit')" id="facultyTabSubmit" style="padding: 0.75rem 1.5rem; border: none; background: none; cursor: pointer; border-bottom: 3px solid var(--primary); font-weight: 600; color: var(--primary);">
+                    📝 Submit Project
+                </button>
+                <button class="nav-tab" onclick="showFacultyTab('profile')" id="facultyTabProfile" style="padding: 0.75rem 1.5rem; border: none; background: none; cursor: pointer; border-bottom: 3px solid transparent; font-weight: 600; color: #666;">
+                    👤 My Profile
+                </button>
+            </div>
+
+            <!-- Tab 1: Submit Project -->
+            <div class="faculty-tab active" id="faculty-submit">
+                <div class="card">
+                    <h2 class="card-title">Submit Research Project</h2>
+                    <div id="facultyAlert"></div>
+                    <form onsubmit="submitProject(event)" id="projectForm">
+                    <div class="form-section">
+                        <h3>Institution Details</h3>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>College</label>
+                                <select id="college" onchange="updateBranches()" required>
+                                    <option value="">Select College</option>
+                                    <option value="IIST">IIST</option>
+                                    <option value="IIP">IIP</option>
+                                    <option value="IIMR">IIMR</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="branchGroup" style="display: none;">
+                                <label>Branch</label>
+                                <select id="branch" onchange="handleBranchChange()">
+                                    <option value="">Select Branch</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Faculty Name (Auto-filled)</label>
+                                <input type="text" id="facultyName" readonly style="background: #f0f0f0; cursor: not-allowed;" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Month</label>
+                                <select id="month" required>
+                                    <option value="">Select Month</option>
+                                    <option value="January">January</option>
+                                    <option value="February">February</option>
+                                    <option value="March">March</option>
+                                    <option value="April">April</option>
+                                    <option value="May">May</option>
+                                    <option value="June">June</option>
+                                    <option value="July">July</option>
+                                    <option value="August">August</option>
+                                    <option value="September">September</option>
+                                    <option value="October">October</option>
+                                    <option value="November">November</option>
+                                    <option value="December">December</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Project Information</h3>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Research Domain</label>
+                                <input type="text" id="researchDomain" placeholder="e.g., Artificial Intelligence" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Project Start Date</label>
+                                <input type="date" id="projectStartDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Project Title</label>
+                            <input type="text" id="projectTitle" placeholder="Enter project title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Objective / Abstract</label>
+                            <textarea id="projectObjective" placeholder="Describe your research objectives" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Expected Completion Date</label>
+                            <input type="date" id="expectedClosureDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Team & Resources</h3>
+                        <div class="form-group">
+                            <label>Co-Working Faculty</label>
+                            <input type="text" id="coWorkingFaculty" placeholder="Enter faculty names (comma-separated)">
+                        </div>
+                        <div class="form-group">
+                            <label>Co-Working Students</label>
+                            <input type="text" id="coWorkingStudents" placeholder="Enter student names (comma-separated)">
+                        </div>
+                        <div class="form-group">
+                            <label>Resources Used</label>
+                            <textarea id="resourcesUsed" placeholder="List equipment, software, and resources"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>🎓 FDP / Skill Improvement Training (Optional)</h3>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">
+                            If you attended any FDP or training program this month, please provide details below.
+                        </p>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Training/FDP Title</label>
+                                <input type="text" id="fdpTitle" placeholder="e.g., Machine Learning Workshop">
+                            </div>
+                            <div class="form-group">
+                                <label>Number of Days</label>
+                                <input type="number" id="fdpDays" placeholder="e.g., 5" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>From Date</label>
+                                <input type="date" id="fdpFromDate">
+                            </div>
+                            <div class="form-group">
+                                <label>To Date</label>
+                                <input type="date" id="fdpToDate">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Certificate Details (Optional)</label>
+                            <textarea id="fdpCertificate" placeholder="Enter certificate number, issuing organization, or file name if you have saved it" rows="2"></textarea>
+                            <small style="color: #666; display: block; margin-top: 0.5rem;">
+                                💡 Tip: You can upload certificate file separately and note the filename here
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Outcomes & Status</h3>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Expected Outcome</label>
+                                <select id="expectedOutcome" onchange="toggleOtherOutcome()" required>
+                                    <option value="">Select Expected Outcome</option>
+                                    <option value="Book">Book</option>
+                                    <option value="Book Chapter">Book Chapter</option>
+                                    <option value="Research Project Grant">Research Project Grant</option>
+                                    <option value="Journal Publication">Journal Publication</option>
+                                    <option value="Conference Publication">Conference Publication</option>
+                                    <option value="Consultancy">Consultancy</option>
+                                    <option value="Patent">Patent</option>
+                                    <option value="Any Other">Any Other (Please Specify)</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="otherOutcomeGroup" style="display: none;">
+                                <label>Please Specify Other Outcome</label>
+                                <input type="text" id="otherOutcome" placeholder="Specify other expected outcome">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Status</label>
+                            <select id="currentStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="Planning">Planning</option>
+                                <option value="Literature Review">Literature Review</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Data Collection">Data Collection</option>
+                                <option value="Analysis">Analysis</option>
+                                <option value="Writing">Writing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="On Hold">On Hold</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                        Submit Project
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab 2: My Profile -->
+        <div class="faculty-tab" id="faculty-profile" style="display: none;">
+            <div class="card">
+                <h2 class="card-title">👤 My Profile</h2>
+                <div id="profileAlert"></div>
+                
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h3>📞 Contact Information</h3>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="profileEmail" placeholder="your.email@iist.edu">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="profilePhone" placeholder="+91 XXXXXXXXXX" maxlength="15">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Publications -->
+                <div class="form-section">
+                    <h3>📚 Publications & Presentations</h3>
+                    
+                    <h4 style="color: var(--primary); margin: 1.5rem 0 0.75rem 0; font-size: 1.1rem;">📄 SCI Papers</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>With IIST Affiliation</label>
+                            <input type="number" id="sciWithIist" min="0" value="0" placeholder="Count">
+                        </div>
+                        <div class="form-group">
+                            <label>Total (All Institutions)</label>
+                            <input type="number" id="sciTotal" min="0" value="0" placeholder="Count">
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--primary); margin: 1.5rem 0 0.75rem 0; font-size: 1.1rem;">📊 Scopus Papers</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>With IIST Affiliation</label>
+                            <input type="number" id="scopusWithIist" min="0" value="0" placeholder="Count">
+                        </div>
+                        <div class="form-group">
+                            <label>Total (All Institutions)</label>
+                            <input type="number" id="scopusTotal" min="0" value="0" placeholder="Count">
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--primary); margin: 1.5rem 0 0.75rem 0; font-size: 1.1rem;">🎤 Conference Presentations</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>With IIST Affiliation</label>
+                            <input type="number" id="conferenceWithIist" min="0" value="0" placeholder="Count">
+                        </div>
+                        <div class="form-group">
+                            <label>Total (All Institutions)</label>
+                            <input type="number" id="conferenceTotal" min="0" value="0" placeholder="Count">
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--primary); margin: 1.5rem 0 0.75rem 0; font-size: 1.1rem;">💡 Patents</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>With IIST Affiliation</label>
+                            <input type="number" id="patentsWithIist" min="0" value="0" placeholder="Count">
+                        </div>
+                        <div class="form-group">
+                            <label>Total (All Institutions)</label>
+                            <input type="number" id="patentsTotal" min="0" value="0" placeholder="Count">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Development -->
+                <div class="form-section">
+                    <h3>🎓 Professional Development</h3>
+                    
+                    <h4 style="color: var(--primary); margin: 1.5rem 0 0.75rem 0; font-size: 1.1rem;">📖 FDP Attended</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>With IIST</label>
+                            <input type="number" id="fdpWithIist" min="0" value="0" placeholder="Count">
+                        </div>
+                        <div class="form-group">
+                            <label>Total (All Institutions)</label>
+                            <input type="number" id="fdpTotal" min="0" value="0" placeholder="Count">
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--primary); margin: 1.5rem 0 0.75rem 0; font-size: 1.1rem;">🔧 Other Skill Training</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>With IIST</label>
+                            <input type="number" id="trainingWithIist" min="0" value="0" placeholder="Count">
+                        </div>
+                        <div class="form-group">
+                            <label>Total (All Institutions)</label>
+                            <input type="number" id="trainingTotal" min="0" value="0" placeholder="Count">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Change Password -->
+                <div class="form-section">
+                    <h3>🔒 Security</h3>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" id="currentPassword" placeholder="Enter current password">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="newPassword" placeholder="Enter new password (min 6 characters)">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="changePasswordFaculty()" style="margin-top: 1rem;">
+                        🔑 Change Password
+                    </button>
+                </div>
+
+                <!-- Save Button -->
+                <div style="margin-top: 2rem; text-align: right;">
+                    <button type="button" class="btn btn-primary" onclick="saveProfile()" style="padding: 0.75rem 2rem; font-size: 1.1rem;">
+                        💾 Save Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Admin View -->
+    <div class="view" id="adminView">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showAdminTab('dashboard')">Dashboard</button>
+                <button class="nav-tab" onclick="showAdminTab('manage-faculty')">Manage Faculty</button>
+                <button class="nav-tab" onclick="showAdminTab('projects')">Projects</button>
+                <button class="nav-tab" onclick="showAdminTab('reports')">Reports</button>
+                <button class="btn-secondary" onclick="refreshAllData()" style="margin-left: auto; padding: 0.875rem 1.5rem; border-radius: 10px;">
+                    🔄 Refresh Data
+                </button>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="admin-tab active" id="admin-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalProjects">0</div>
+                        <div class="stat-label">Total Projects</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--success) 0%, #229954 100%);">
+                        <div class="stat-number" id="activeProjects">0</div>
+                        <div class="stat-label">Active Projects</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);">
+                        <div class="stat-number" id="totalFaculty">0</div>
+                        <div class="stat-label">Faculty Members</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);">
+                        <div class="stat-number" id="completedProjects">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Recent Projects</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Faculty</th>
+                                    <th>Project Title</th>
+                                    <th>Domain</th>
+                                    <th>Status</th>
+                                    <th>Month</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentProjectsBody">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                                        Loading projects...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Faculty -->
+            <div class="admin-tab" id="admin-manage-faculty">
+                <div class="card">
+                    <h2 class="card-title">Add New Faculty</h2>
+                    <div id="addFacultyAlert"></div>
+                    <form onsubmit="addFaculty(event)">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Faculty Name</label>
+                                <input type="text" id="newFacultyName" placeholder="Enter faculty name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="newFacultyUsername" placeholder="Enter username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="newFacultyPassword" placeholder="Enter password" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="newFacultyEmail" placeholder="Enter email">
+                            </div>
+                            <div class="form-group">
+                                <label>College</label>
+                                <select id="newFacultyCollege" onchange="updateNewFacultyBranch()" required>
+                                    <option value="">Select College</option>
+                                    <option value="IIST">IIST</option>
+                                    <option value="IIP">IIP</option>
+                                    <option value="IIMR">IIMR</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="newFacultyBranchGroup" style="display: none;">
+                                <label>Branch</label>
+                                <select id="newFacultyBranch">
+                                    <option value="">Select Branch</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-full">Add Faculty</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Faculty List</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th>College</th>
+                                    <th>Branch</th>
+                                    <th>Email</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="facultyListBody">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                                        Loading faculty...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="admin-tab" id="admin-projects">
+                <div class="card">
+                    <h2 class="card-title">All Projects</h2>
+                    <div class="filter-bar">
+                        <div class="form-group">
+                            <label>Filter by Status</label>
+                            <select id="filterStatus" onchange="filterProjects()">
+                                <option value="">All Status</option>
+                                <option value="Planning">Planning</option>
+                                <option value="Literature Review">Literature Review</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Data Collection">Data Collection</option>
+                                <option value="Analysis">Analysis</option>
+                                <option value="Writing">Writing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="On Hold">On Hold</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Filter by Month</label>
+                            <select id="filterMonth" onchange="filterProjects()">
+                                <option value="">All Months</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-secondary" onclick="resetFilters()">Reset Filters</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Faculty</th>
+                                    <th>Project Title</th>
+                                    <th>Domain</th>
+                                    <th>Start Date</th>
+                                    <th>Status</th>
+                                    <th>Month</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allProjectsBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                                        Loading projects...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports -->
+            <div class="admin-tab" id="admin-reports">
+                <div class="card">
+                    <h2 class="card-title">Generate Reports</h2>
+                    <div id="reportGenerateAlert"></div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Report Type</label>
+                            <select id="reportType" onchange="updateMonthRequirement()">
+                                <option value="monthly">Monthly Consolidated</option>
+                                <option value="faculty">Faculty-wise Report</option>
+                                <option value="status">Status-wise Report</option>
+                                <option value="domain">Domain-wise Report</option>
+                                <option value="submission-tracking">📊 Faculty Submission Tracking (Submitted vs Pending)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Month <span id="monthRequired" style="color: var(--danger); display: none;">*Required for Submission Tracking</span></label>
+                            <select id="reportMonth">
+                                <option value="">All Months</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                </div>
+
+                <div class="card" id="reportOutput" style="display: none;">
+                    <h2 class="card-title">Report Results</h2>
+                    <div id="reportContent"></div>
+                    <button class="btn btn-secondary" onclick="exportReport()">Export to CSV</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Project Details</h2>
+                <button class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="projectDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        const BRANCHES = {
+            IIST: ['CSE', 'AIML', 'EC', 'IT', 'ECS', 'RAI', 'ME', 'CE', 'DS', 'IOT'],
+            IIP: [],
+            IIMR: []
+        };
+
+        let SCRIPT_URL = localStorage.getItem('googleScriptUrl') || '';
+        let currentUser = null;
+        let allProjects = [];
+        let allUsers = [];
+        let autoRefreshInterval = null;
+
+        // Auto-refresh every 30 seconds for real-time updates
+        function startAutoRefresh() {
+            // Clear any existing interval
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+            }
+
+            // Update sync status display
+            const syncStatus = document.getElementById('autoSyncStatus');
+            if (syncStatus) {
+                syncStatus.textContent = '🔄 Auto-sync: ON';
+            }
+
+            // Start new interval - refresh every 30 seconds
+            autoRefreshInterval = setInterval(async () => {
+                console.log('Auto-refreshing data...');
+                
+                // Show syncing indicator
+                if (syncStatus) {
+                    syncStatus.textContent = '🔄 Syncing...';
+                    syncStatus.style.color = '#f39c12';
+                }
+
+                const oldProjectCount = allProjects.length;
+                const oldUserCount = allUsers.length;
+
+                await loadAllData();
+                
+                // Check if data changed
+                const dataChanged = (allProjects.length !== oldProjectCount) || (allUsers.length !== oldUserCount);
+
+                // Update current view
+                if (currentUser) {
+                    if (currentUser.role === 'admin' || currentUser.role === 'superadmin') {
+                        const activeTab = document.querySelector('.admin-tab.active');
+                        if (activeTab) {
+                            const tabId = activeTab.id.replace('admin-', '');
+                            if (tabId === 'dashboard') {
+                                loadAdminDashboard();
+                            } else if (tabId === 'manage-faculty') {
+                                loadFacultyList();
+                            } else if (tabId === 'projects') {
+                                filterProjects();
+                            }
+                        }
+                    }
+                }
+
+                // Update sync status
+                if (syncStatus) {
+                    if (dataChanged) {
+                        syncStatus.textContent = '✅ Synced (New data!)';
+                        syncStatus.style.color = '#27ae60';
+                    } else {
+                        syncStatus.textContent = '✅ Synced';
+                        syncStatus.style.color = '#27ae60';
+                    }
+                    
+                    // Reset to normal after 2 seconds
+                    setTimeout(() => {
+                        syncStatus.textContent = '🔄 Auto-sync: ON';
+                        syncStatus.style.color = '';
+                    }, 2000);
+                }
+            }, 30000); // 30 seconds
+        }
+
+        function stopAutoRefresh() {
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+                autoRefreshInterval = null;
+            }
+            
+            const syncStatus = document.getElementById('autoSyncStatus');
+            if (syncStatus) {
+                syncStatus.textContent = '';
+            }
+        }
+
+        // Check connection and load data on page load
+        window.onload = function() {
+            if (SCRIPT_URL) {
+                checkConnection();
+                document.getElementById('setupBanner').classList.add('hidden');
+            } else {
+                showSetupModal();
+            }
+        };
+
+        // Update branches based on college selection
+        function updateBranches() {
+            const college = document.getElementById('college').value;
+            const branchGroup = document.getElementById('branchGroup');
+            const branchSelect = document.getElementById('branch');
+
+            if (college === 'IIST') {
+                branchGroup.style.display = 'block';
+                branchSelect.innerHTML = '<option value="">Select Branch</option>';
+                BRANCHES.IIST.forEach(branch => {
+                    branchSelect.innerHTML += `<option value="${branch}">${branch}</option>`;
+                });
+                branchSelect.required = true;
+                // Clear faculty dropdown until branch is selected
+                document.getElementById('facultyName').innerHTML = '<option value="">First select branch</option>';
+            } else {
+                branchGroup.style.display = 'none';
+                branchSelect.required = false;
+                branchSelect.value = '';
+                // Load faculty for non-IIST colleges
+                if (college) {
+                    loadFacultyDropdown(college, '');
+                }
+            }
+        }
+
+        // Load faculty dropdown based on college and branch
+        async function loadFacultyDropdown(college, branch) {
+            const facultySelect = document.getElementById('facultyName');
+            facultySelect.innerHTML = '<option value="">Loading faculty...</option>';
+
+            try {
+                const response = await fetch(SCRIPT_URL + '?action=getUsers');
+                const result = await response.json();
+
+                if (result.success && result.users) {
+                    let facultyList = result.users.filter(u => u.role === 'faculty' && u.college === college);
+                    
+                    // Filter by branch if applicable
+                    if (branch) {
+                        facultyList = facultyList.filter(f => f.branch === branch);
+                    }
+
+                    facultySelect.innerHTML = '<option value="">Select Your Name</option>';
+                    facultyList.forEach(faculty => {
+                        facultySelect.innerHTML += `<option value="${faculty.name}">${faculty.name}</option>`;
+                    });
+
+                    if (facultyList.length === 0) {
+                        facultySelect.innerHTML = '<option value="">No faculty found for this college/branch</option>';
+                    }
+                } else {
+                    facultySelect.innerHTML = '<option value="">Error loading faculty</option>';
+                }
+            } catch (error) {
+                console.error('Error loading faculty:', error);
+                facultySelect.innerHTML = '<option value="">Error loading faculty</option>';
+            }
+        }
+
+        // Handle branch selection to load faculty
+        function handleBranchChange() {
+            const college = document.getElementById('college').value;
+            const branch = document.getElementById('branch').value;
+            
+            if (college && branch) {
+                loadFacultyDropdown(college, branch);
+            }
+        }
+
+        function updateNewFacultyBranch() {
+            const college = document.getElementById('newFacultyCollege').value;
+            const branchGroup = document.getElementById('newFacultyBranchGroup');
+            const branchSelect = document.getElementById('newFacultyBranch');
+
+            if (college === 'IIST') {
+                branchGroup.style.display = 'block';
+                branchSelect.innerHTML = '<option value="">Select Branch</option>';
+                BRANCHES.IIST.forEach(branch => {
+                    branchSelect.innerHTML += `<option value="${branch}">${branch}</option>`;
+                });
+                branchSelect.required = true;
+            } else {
+                branchGroup.style.display = 'none';
+                branchSelect.required = false;
+                branchSelect.value = '';
+            }
+        }
+
+        // Toggle "Other" outcome field
+        function toggleOtherOutcome() {
+            const outcome = document.getElementById('expectedOutcome').value;
+            const otherGroup = document.getElementById('otherOutcomeGroup');
+            const otherInput = document.getElementById('otherOutcome');
+
+            if (outcome === 'Any Other') {
+                otherGroup.style.display = 'block';
+                otherInput.required = true;
+            } else {
+                otherGroup.style.display = 'none';
+                otherInput.required = false;
+                otherInput.value = '';
+            }
+        }
+
+        // Check Google Sheets connection
+        async function checkConnection() {
+            const indicator = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+
+            try {
+                const response = await fetch(SCRIPT_URL + '?action=ping');
+                const data = await response.json();
+
+                if (data.status === 'ok') {
+                    indicator.classList.remove('disconnected');
+                    statusText.textContent = 'Connected';
+                } else {
+                    throw new Error('Invalid response');
+                }
+            } catch (error) {
+                indicator.classList.add('disconnected');
+                statusText.textContent = 'Not connected';
+                console.error('Connection error:', error);
+            }
+        }
+
+        // Show setup modal
+        function showSetupModal() {
+            document.getElementById('setupModal').classList.add('active');
+            if (SCRIPT_URL) {
+                document.getElementById('scriptUrlInput').value = SCRIPT_URL;
+            }
+        }
+
+        function closeSetupModal() {
+            document.getElementById('setupModal').classList.remove('active');
+        }
+
+        async function saveScriptUrl() {
+            const url = document.getElementById('scriptUrlInput').value.trim();
+            
+            if (!url) {
+                alert('Please enter the Web App URL');
+                return;
+            }
+
+            if (!url.includes('script.google.com')) {
+                alert('Invalid URL. Please use the Web App URL from Google Apps Script.');
+                return;
+            }
+
+            SCRIPT_URL = url;
+            localStorage.setItem('googleScriptUrl', url);
+
+            await checkConnection();
+
+            setTimeout(() => {
+                closeSetupModal();
+                document.getElementById('setupBanner').classList.add('hidden');
+                showAlert('loginAlert', 'success', '✅ Connected successfully! Please login.');
+            }, 1000);
+        }
+
+        // Login handling
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            if (!SCRIPT_URL) {
+                showAlert('loginAlert', 'error', 'Please configure Google Sheets connection first!');
+                showSetupModal();
+                return;
+            }
+
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading"></span> Signing in...';
+
+            const userType = document.getElementById('loginUserType').value;
+            const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            console.log('Login attempt:', { userType, username: username, passwordLength: password.length });
+
+            try {
+                const formData = new URLSearchParams();
+                formData.append('action', 'login');
+                formData.append('username', username);
+                formData.append('password', password);
+
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                console.log('Login response:', result);
+
+                if (result.success && result.user) {
+                    console.log('User found:', result.user);
+                    console.log('Expected role:', userType);
+                    console.log('Actual role:', result.user.role);
+
+                    // Check if role matches
+                    if (result.user.role === userType) {
+                        currentUser = result.user;
+                        sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        
+                        document.getElementById('header').classList.remove('hidden');
+                        document.getElementById('userRole').textContent = 
+                            currentUser.role.toUpperCase() + ' - ' + currentUser.name;
+                        
+                        showView(currentUser.role);
+                        
+                        if (currentUser.role !== 'faculty') {
+                            await loadAllData();
+                        }
+
+                        // Start auto-refresh for real-time updates
+                        startAutoRefresh();
+                        console.log('Auto-refresh started - data will update every 30 seconds');
+                        
+                        // Clear form and alerts
+                        document.getElementById('loginForm').reset();
+                        document.getElementById('loginAlert').innerHTML = '';
+                    } else {
+                        // Role mismatch - provide helpful message
+                        const roleNames = {
+                            'faculty': 'Faculty',
+                            'admin': 'Admin', 
+                            'superadmin': 'Super Admin'
+                        };
+                        
+                        showAlert('loginAlert', 'error', 
+                            `❌ User Type Mismatch!\n\nYou selected: ${roleNames[userType]}\nBut this account is: ${roleNames[result.user.role]}\n\nPlease select "${roleNames[result.user.role]}" from the dropdown and try again.`);
+                        
+                        console.error('Role mismatch:', { selected: userType, actual: result.user.role });
+                    }
+                } else {
+                    // Invalid credentials
+                    showAlert('loginAlert', 'error', 
+                        `❌ Invalid Login!\n\nUsername or password is incorrect.\n\nPlease check:\n• Username: ${username}\n• Password entered correctly\n• User type is correct\n\nIf you were just added, ask admin for your credentials.`);
+                    
+                    console.error('Login failed:', result);
+                }
+            } catch (error) {
+                showAlert('loginAlert', 'error', '❌ Login failed: ' + error.message + '\n\nPlease check:\n• Internet connection\n• Google Sheets setup is complete');
+                console.error('Login error:', error);
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'Sign In';
+            }
+        }
+
+        // Logout
+        function logout() {
+            stopAutoRefresh();
+            sessionStorage.removeItem('currentUser');
+            currentUser = null;
+            document.getElementById('header').classList.add('hidden');
+            showView('login');
+            document.querySelectorAll('form').forEach(form => form.reset());
+            console.log('Auto-refresh stopped');
+        }
+
+        // Show view based on role
+        function showView(role) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+
+            if (role === 'login') {
+                document.getElementById('loginView').classList.add('active');
+            } else if (role === 'faculty') {
+                document.getElementById('facultyView').classList.add('active');
+                loadFacultyData();
+            } else if (role === 'admin' || role === 'superadmin') {
+                document.getElementById('adminView').classList.add('active');
+                loadAdminDashboard();
+            }
+        }
+
+        // Load faculty data
+        function loadFacultyData() {
+            // Auto-populate faculty name from logged in user
+            document.getElementById('facultyName').value = currentUser.name;
+            
+            // Set college and branch (readonly)
+            document.getElementById('college').value = currentUser.college;
+            
+            if (currentUser.branch) {
+                updateBranches();
+                document.getElementById('branch').value = currentUser.branch;
+            } else {
+                updateBranches();
+            }
+        }
+
+        // Submit project
+        async function submitProject(event) {
+            event.preventDefault();
+
+            if (!SCRIPT_URL) {
+                showAlert('facultyAlert', 'error', 'Please configure Google Sheets connection!');
+                showSetupModal();
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> Submitting...';
+
+            // Handle expected outcome
+            let expectedOutcome = document.getElementById('expectedOutcome').value;
+            if (expectedOutcome === 'Any Other') {
+                const otherText = document.getElementById('otherOutcome').value;
+                expectedOutcome = 'Any Other: ' + otherText;
+            }
+
+            const projectData = new URLSearchParams();
+            projectData.append('action', 'addProject');
+            projectData.append('projectId', 'PROJ_' + Date.now());
+            projectData.append('facultyName', document.getElementById('facultyName').value);
+            projectData.append('college', document.getElementById('college').value);
+            projectData.append('branch', document.getElementById('branch').value || 'N/A');
+            projectData.append('month', document.getElementById('month').value);
+            projectData.append('researchDomain', document.getElementById('researchDomain').value);
+            projectData.append('projectTitle', document.getElementById('projectTitle').value);
+            projectData.append('projectObjective', document.getElementById('projectObjective').value);
+            projectData.append('projectStartDate', document.getElementById('projectStartDate').value);
+            projectData.append('expectedClosureDate', document.getElementById('expectedClosureDate').value);
+            projectData.append('coWorkingFaculty', document.getElementById('coWorkingFaculty').value);
+            projectData.append('coWorkingStudents', document.getElementById('coWorkingStudents').value);
+            projectData.append('resourcesUsed', document.getElementById('resourcesUsed').value);
+            projectData.append('expectedOutcome', expectedOutcome);
+            projectData.append('currentStatus', document.getElementById('currentStatus').value);
+            projectData.append('fdpTitle', document.getElementById('fdpTitle').value || '');
+            projectData.append('fdpDays', document.getElementById('fdpDays').value || '');
+            projectData.append('fdpFromDate', document.getElementById('fdpFromDate').value || '');
+            projectData.append('fdpToDate', document.getElementById('fdpToDate').value || '');
+            projectData.append('fdpCertificate', document.getElementById('fdpCertificate').value || '');
+            projectData.append('submittedDate', new Date().toISOString());
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: projectData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('facultyAlert', 'success', '✅ Project submitted successfully!');
+                    document.getElementById('projectForm').reset();
+                    document.getElementById('otherOutcomeGroup').style.display = 'none';
+                    loadFacultyData();
+                } else {
+                    throw new Error(result.message || 'Submission failed');
+                }
+            } catch (error) {
+                showAlert('facultyAlert', 'error', '❌ Error: ' + error.message);
+                console.error('Submission error:', error);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Submit Project';
+            }
+        }
+
+        // Load all data for admin
+        async function loadAllData() {
+            try {
+                const [projectsResponse, usersResponse] = await Promise.all([
+                    fetch(SCRIPT_URL + '?action=getProjects&limit=1000'),
+                    fetch(SCRIPT_URL + '?action=getUsers')
+                ]);
+
+                const projectsResult = await projectsResponse.json();
+                const usersResult = await usersResponse.json();
+
+                allProjects = projectsResult.success ? projectsResult.projects : [];
+                allUsers = usersResult.success ? usersResult.users : [];
+
+                loadAdminDashboard();
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }
+
+        // Manual refresh function for admins
+        async function refreshAllData() {
+            const activeTab = document.querySelector('.admin-tab.active').id.replace('admin-', '');
+            
+            // Show loading indicator
+            const originalText = event.target.innerHTML;
+            event.target.innerHTML = '🔄 Refreshing...';
+            event.target.disabled = true;
+
+            try {
+                await loadAllData();
+                
+                // Reload current tab
+                if (activeTab === 'dashboard') {
+                    loadAdminDashboard();
+                } else if (activeTab === 'manage-faculty') {
+                    loadFacultyList();
+                } else if (activeTab === 'projects') {
+                    loadAllProjectsTab();
+                }
+
+                // Show success message
+                showAlert('addFacultyAlert', 'success', '✅ Data refreshed successfully!');
+            } catch (error) {
+                showAlert('addFacultyAlert', 'error', '❌ Refresh failed: ' + error.message);
+            } finally {
+                event.target.innerHTML = originalText;
+                event.target.disabled = false;
+            }
+        }
+
+        // Load admin dashboard
+        function loadAdminDashboard() {
+            console.log('Loading admin dashboard...');
+            console.log('Current user:', currentUser);
+            console.log('All projects:', allProjects.length);
+            console.log('All users:', allUsers.length);
+
+            let filteredProjects = [...allProjects];
+            let filteredUsers = allUsers.filter(u => u.role === 'faculty');
+
+            // Filter for admin
+            if (currentUser.role === 'admin') {
+                console.log('Filtering for admin:', currentUser.college, currentUser.branch);
+                if (currentUser.college === 'IIST') {
+                    filteredProjects = allProjects.filter(p => 
+                        p.college === currentUser.college && p.branch === currentUser.branch
+                    );
+                    filteredUsers = filteredUsers.filter(f => 
+                        f.college === currentUser.college && f.branch === currentUser.branch
+                    );
+                } else {
+                    filteredProjects = allProjects.filter(p => p.college === currentUser.college);
+                    filteredUsers = filteredUsers.filter(f => f.college === currentUser.college);
+                }
+                console.log('Filtered projects:', filteredProjects.length);
+                console.log('Filtered users:', filteredUsers.length);
+            }
+
+            // Update stats
+            const totalProjects = filteredProjects.length;
+            const activeProjects = filteredProjects.filter(p => p.currentStatus === 'In Progress').length;
+            const totalFaculty = filteredUsers.length;
+            const completedProjects = filteredProjects.filter(p => p.currentStatus === 'Completed').length;
+
+            console.log('Stats:', { totalProjects, activeProjects, totalFaculty, completedProjects });
+
+            document.getElementById('totalProjects').textContent = totalProjects;
+            document.getElementById('activeProjects').textContent = activeProjects;
+            document.getElementById('totalFaculty').textContent = totalFaculty;
+            document.getElementById('completedProjects').textContent = completedProjects;
+
+            // Load recent projects
+            const recentProjects = filteredProjects.slice(-5).reverse();
+            console.log('Recent projects:', recentProjects.length);
+            renderRecentProjects(recentProjects);
+        }
+
+        function renderRecentProjects(projects) {
+            const tbody = document.getElementById('recentProjectsBody');
+            
+            if (projects.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-secondary);">No projects available</td></tr>';
+            } else {
+                tbody.innerHTML = projects.map(project => `
+                    <tr>
+                        <td>${project.facultyName}</td>
+                        <td>${project.projectTitle}</td>
+                        <td>${project.researchDomain}</td>
+                        <td><span class="badge badge-${getStatusBadge(project.currentStatus)}">${project.currentStatus}</span></td>
+                        <td>${project.month}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" onclick="viewProject('${project.projectId}')">View</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Completed') return 'success';
+            if (status === 'In Progress') return 'info';
+            if (status === 'On Hold') return 'warning';
+            return 'info';
+        }
+
+        // Show admin tab
+        function showAdminTab(tabName) {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById('admin-' + tabName).classList.add('active');
+
+            // Reload data when switching tabs to ensure sync
+            if (tabName === 'dashboard') {
+                loadAllData().then(() => loadAdminDashboard());
+            } else if (tabName === 'manage-faculty') {
+                loadAllData().then(() => loadFacultyList());
+            } else if (tabName === 'projects') {
+                loadAllData().then(() => loadAllProjectsTab());
+            }
+        }
+
+        // Load faculty list
+        function loadFacultyList() {
+            let filteredUsers = allUsers.filter(u => u.role === 'faculty');
+
+            if (currentUser.role === 'admin') {
+                if (currentUser.college === 'IIST') {
+                    filteredUsers = filteredUsers.filter(f => 
+                        f.college === currentUser.college && f.branch === currentUser.branch
+                    );
+                } else {
+                    filteredUsers = filteredUsers.filter(f => f.college === currentUser.college);
+                }
+            }
+
+            const tbody = document.getElementById('facultyListBody');
+            
+            if (filteredUsers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-secondary);">No faculty members available</td></tr>';
+            } else {
+                tbody.innerHTML = filteredUsers.map(faculty => `
+                    <tr>
+                        <td>${faculty.name}</td>
+                        <td>${faculty.username}</td>
+                        <td>${faculty.college}</td>
+                        <td>${faculty.branch || 'N/A'}</td>
+                        <td>${faculty.email || 'N/A'}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-delete" onclick="deleteFaculty('${faculty.username}')">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Add faculty
+        async function addFaculty(event) {
+            event.preventDefault();
+
+            // Get and trim all values to avoid whitespace issues
+            const username = document.getElementById('newFacultyUsername').value.trim().toLowerCase();
+            const password = document.getElementById('newFacultyPassword').value.trim();
+            const name = document.getElementById('newFacultyName').value.trim();
+            const college = document.getElementById('newFacultyCollege').value.trim();
+            const branch = document.getElementById('newFacultyBranch').value.trim();
+            const email = document.getElementById('newFacultyEmail').value.trim();
+
+            // Validate inputs
+            if (!username || !password || !name || !college || !email) {
+                showAlert('addFacultyAlert', 'error', '❌ Please fill all required fields');
+                return;
+            }
+
+            // Validate college/branch combination
+            if (college === 'IIST' && !branch) {
+                showAlert('addFacultyAlert', 'error', '❌ Please select branch for IIST');
+                return;
+            }
+
+            // Validate username format (no spaces, alphanumeric)
+            if (!/^[a-z0-9]+$/.test(username)) {
+                showAlert('addFacultyAlert', 'error', '❌ Username should be lowercase letters and numbers only (no spaces)');
+                return;
+            }
+
+            const formData = new URLSearchParams();
+            formData.append('action', 'addUser');
+            formData.append('username', username);
+            formData.append('password', password);
+            formData.append('role', 'faculty'); // Exactly 'faculty' in lowercase
+            formData.append('name', name);
+            formData.append('college', college);
+            formData.append('branch', branch || '');
+            formData.append('email', email);
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('addFacultyAlert', 'success', 
+                        `✅ Faculty added successfully!\n\nLogin Credentials:\nUsername: ${username}\nPassword: ${password}\n\nShare these credentials with the faculty member.`);
+                    event.target.reset();
+                    document.getElementById('newFacultyBranchGroup').style.display = 'none';
+                    
+                    // IMPORTANT: Reload all data from Google Sheets to sync with super admin
+                    await loadAllData();
+                    loadFacultyList();
+                    loadAdminDashboard();
+                } else {
+                    showAlert('addFacultyAlert', 'error', '❌ ' + result.message);
+                }
+            } catch (error) {
+                showAlert('addFacultyAlert', 'error', '❌ Error: ' + error.message);
+            }
+        }
+
+        // Delete faculty (Note: Google Apps Script doesn't have deleteUser function yet, would need to add it)
+        function deleteFaculty(username) {
+            alert('Delete function needs to be implemented in Google Apps Script backend');
+        }
+
+        // Load all projects tab
+        function loadAllProjectsTab() {
+            filterProjects();
+        }
+
+        function filterProjects() {
+            let filtered = allProjects;
+
+            // Filter for admin
+            if (currentUser.role === 'admin') {
+                if (currentUser.college === 'IIST') {
+                    filtered = filtered.filter(p => 
+                        p.college === currentUser.college && p.branch === currentUser.branch
+                    );
+                } else {
+                    filtered = filtered.filter(p => p.college === currentUser.college);
+                }
+            }
+
+            const statusFilter = document.getElementById('filterStatus').value;
+            const monthFilter = document.getElementById('filterMonth').value;
+
+            if (statusFilter) {
+                filtered = filtered.filter(p => p.currentStatus === statusFilter);
+            }
+
+            if (monthFilter) {
+                filtered = filtered.filter(p => p.month === monthFilter);
+            }
+
+            renderAllProjects(filtered);
+        }
+
+        function renderAllProjects(projects) {
+            const tbody = document.getElementById('allProjectsBody');
+            
+            if (projects.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-secondary);">No projects available</td></tr>';
+            } else {
+                tbody.innerHTML = projects.map(project => `
+                    <tr>
+                        <td>${project.facultyName}</td>
+                        <td>${project.projectTitle}</td>
+                        <td>${project.researchDomain}</td>
+                        <td>${project.projectStartDate}</td>
+                        <td><span class="badge badge-${getStatusBadge(project.currentStatus)}">${project.currentStatus}</span></td>
+                        <td>${project.month}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" onclick="viewProject('${project.projectId}')">View</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterMonth').value = '';
+            filterProjects();
+        }
+
+        // View project details
+        function viewProject(projectId) {
+            const project = allProjects.find(p => p.projectId === projectId);
+            if (!project) return;
+
+            const detailsHTML = `
+                <div class="detail-item">
+                    <div class="detail-label">Faculty Name</div>
+                    <div class="detail-value">${project.facultyName}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">College / Branch</div>
+                    <div class="detail-value">${project.college} ${project.branch !== 'N/A' ? '- ' + project.branch : ''}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Month</div>
+                    <div class="detail-value">${project.month}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Research Domain</div>
+                    <div class="detail-value">${project.researchDomain}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Project Title</div>
+                    <div class="detail-value">${project.projectTitle}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Objective / Abstract</div>
+                    <div class="detail-value">${project.projectObjective}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Start Date</div>
+                    <div class="detail-value">${project.projectStartDate}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Expected Completion</div>
+                    <div class="detail-value">${project.expectedClosureDate}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Co-Working Faculty</div>
+                    <div class="detail-value">${project.coWorkingFaculty || 'N/A'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Co-Working Students</div>
+                    <div class="detail-value">${project.coWorkingStudents || 'N/A'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Resources Used</div>
+                    <div class="detail-value">${project.resourcesUsed || 'N/A'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Expected Outcome</div>
+                    <div class="detail-value">${project.expectedOutcome || 'N/A'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Current Status</div>
+                    <div class="detail-value"><span class="badge badge-${getStatusBadge(project.currentStatus)}">${project.currentStatus}</span></div>
+                </div>
+            `;
+
+            document.getElementById('projectDetails').innerHTML = detailsHTML;
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        // Generate reports
+        function generateReport() {
+            const reportType = document.getElementById('reportType').value;
+            const reportMonth = document.getElementById('reportMonth').value;
+
+            // Validate month for submission tracking
+            if (reportType === 'submission-tracking' && !reportMonth) {
+                showAlert('reportGenerateAlert', 'error', '⚠️ Please select a month for Submission Tracking report');
+                return;
+            }
+
+            let filtered = allProjects;
+
+            // Filter for admin
+            if (currentUser.role === 'admin') {
+                if (currentUser.college === 'IIST') {
+                    filtered = filtered.filter(p => 
+                        p.college === currentUser.college && p.branch === currentUser.branch
+                    );
+                } else {
+                    filtered = filtered.filter(p => p.college === currentUser.college);
+                }
+            }
+
+            if (reportMonth && reportType !== 'submission-tracking') {
+                filtered = filtered.filter(p => p.month === reportMonth);
+            }
+
+            let reportHTML = '';
+
+            if (reportType === 'monthly') {
+                reportHTML = generateMonthlyReport(filtered);
+            } else if (reportType === 'faculty') {
+                reportHTML = generateFacultyReport(filtered);
+            } else if (reportType === 'status') {
+                reportHTML = generateStatusReport(filtered);
+            } else if (reportType === 'domain') {
+                reportHTML = generateDomainReport(filtered);
+            } else if (reportType === 'submission-tracking') {
+                reportHTML = generateSubmissionTrackingReport(reportMonth);
+            }
+
+            document.getElementById('reportContent').innerHTML = reportHTML;
+            document.getElementById('reportOutput').style.display = 'block';
+            
+            // Clear any alerts
+            showAlert('reportGenerateAlert', 'success', '✅ Report generated successfully!');
+            setTimeout(() => {
+                document.getElementById('reportGenerateAlert').innerHTML = '';
+            }, 3000);
+        }
+
+        // Update month requirement indicator
+        function updateMonthRequirement() {
+            const reportType = document.getElementById('reportType').value;
+            const monthRequired = document.getElementById('monthRequired');
+            
+            if (reportType === 'submission-tracking') {
+                monthRequired.style.display = 'inline';
+            } else {
+                monthRequired.style.display = 'none';
+            }
+        }
+
+        function generateMonthlyReport(projects) {
+            const months = {};
+            projects.forEach(p => {
+                if (!months[p.month]) months[p.month] = [];
+                months[p.month].push(p);
+            });
+
+            let html = '<div class="stats-grid">';
+            Object.keys(months).forEach(month => {
+                html += `
+                    <div class="stat-card">
+                        <div class="stat-number">${months[month].length}</div>
+                        <div class="stat-label">${month}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            html += '<div class="table-container"><table><thead><tr><th>Month</th><th>Total</th><th>In Progress</th><th>Completed</th></tr></thead><tbody>';
+            Object.keys(months).forEach(month => {
+                const inProgress = months[month].filter(p => p.currentStatus === 'In Progress').length;
+                const completed = months[month].filter(p => p.currentStatus === 'Completed').length;
+                html += `<tr><td>${month}</td><td>${months[month].length}</td><td>${inProgress}</td><td>${completed}</td></tr>`;
+            });
+            html += '</tbody></table></div>';
+
+            return html;
+        }
+
+        function generateFacultyReport(projects) {
+            const faculty = {};
+            projects.forEach(p => {
+                if (!faculty[p.facultyName]) faculty[p.facultyName] = [];
+                faculty[p.facultyName].push(p);
+            });
+
+            let html = '<div class="table-container"><table><thead><tr><th>Faculty Name</th><th>Total</th><th>Active</th><th>Completed</th></tr></thead><tbody>';
+            Object.keys(faculty).forEach(name => {
+                const active = faculty[name].filter(p => p.currentStatus === 'In Progress').length;
+                const completed = faculty[name].filter(p => p.currentStatus === 'Completed').length;
+                html += `<tr><td>${name}</td><td>${faculty[name].length}</td><td>${active}</td><td>${completed}</td></tr>`;
+            });
+            html += '</tbody></table></div>';
+
+            return html;
+        }
+
+        function generateStatusReport(projects) {
+            const statuses = {};
+            projects.forEach(p => {
+                if (!statuses[p.currentStatus]) statuses[p.currentStatus] = [];
+                statuses[p.currentStatus].push(p);
+            });
+
+            let html = '<div class="stats-grid">';
+            Object.keys(statuses).forEach(status => {
+                html += `
+                    <div class="stat-card">
+                        <div class="stat-number">${statuses[status].length}</div>
+                        <div class="stat-label">${status}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            return html;
+        }
+
+        function generateDomainReport(projects) {
+            const domains = {};
+            projects.forEach(p => {
+                if (!domains[p.researchDomain]) domains[p.researchDomain] = [];
+                domains[p.researchDomain].push(p);
+            });
+
+            let html = '<div class="table-container"><table><thead><tr><th>Domain</th><th>Total</th><th>Active</th></tr></thead><tbody>';
+            Object.keys(domains).forEach(domain => {
+                const active = domains[domain].filter(p => p.currentStatus === 'In Progress').length;
+                html += `<tr><td>${domain}</td><td>${domains[domain].length}</td><td>${active}</td></tr>`;
+            });
+            html += '</tbody></table></div>';
+
+            return html;
+        }
+
+        function generateSubmissionTrackingReport(selectedMonth) {
+            if (!selectedMonth) {
+                showAlert('addFacultyAlert', 'error', '⚠️ Please select a month for submission tracking report');
+                return '<div class="alert alert-error">Please select a month to generate submission tracking report</div>';
+            }
+
+            // Get all faculty based on admin role
+            let facultyList = allUsers.filter(u => u.role === 'faculty');
+            
+            if (currentUser.role === 'admin') {
+                if (currentUser.college === 'IIST') {
+                    facultyList = facultyList.filter(f => 
+                        f.college === currentUser.college && f.branch === currentUser.branch
+                    );
+                } else {
+                    facultyList = facultyList.filter(f => f.college === currentUser.college);
+                }
+            }
+
+            // Filter projects for selected month
+            let monthProjects = allProjects.filter(p => p.month === selectedMonth);
+            
+            // Apply admin filtering to projects
+            if (currentUser.role === 'admin') {
+                if (currentUser.college === 'IIST') {
+                    monthProjects = monthProjects.filter(p => 
+                        p.college === currentUser.college && p.branch === currentUser.branch
+                    );
+                } else {
+                    monthProjects = monthProjects.filter(p => p.college === currentUser.college);
+                }
+            }
+
+            // Create a map of faculty who submitted
+            const submissionMap = {};
+            monthProjects.forEach(p => {
+                if (!submissionMap[p.facultyName]) {
+                    submissionMap[p.facultyName] = [];
+                }
+                submissionMap[p.facultyName].push(p);
+            });
+
+            // Track submissions for each faculty
+            const trackingData = facultyList.map(faculty => {
+                const hasSubmitted = submissionMap[faculty.name];
+                
+                return {
+                    name: faculty.name,
+                    username: faculty.username,
+                    college: faculty.college,
+                    branch: faculty.branch || 'N/A',
+                    email: faculty.email || 'No email',
+                    status: hasSubmitted ? 'Submitted' : 'Pending',
+                    submissionCount: hasSubmitted ? hasSubmitted.length : 0,
+                    projects: hasSubmitted || []
+                };
+            });
+
+            const submitted = trackingData.filter(f => f.status === 'Submitted');
+            const pending = trackingData.filter(f => f.status === 'Pending');
+
+            let html = `
+                <div class="alert alert-info">
+                    <strong>📊 Submission Tracking Report for ${selectedMonth}</strong><br>
+                    <small>Showing faculty submission status for the selected month</small>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
+                        <div class="stat-number">${submitted.length}</div>
+                        <div class="stat-label">✅ Submitted</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                        <div class="stat-number">${pending.length}</div>
+                        <div class="stat-label">⚠️ Pending</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        <div class="stat-number">${facultyList.length}</div>
+                        <div class="stat-label">Total Faculty</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+                        <div class="stat-number">${facultyList.length > 0 ? Math.round((submitted.length / facultyList.length) * 100) : 0}%</div>
+                        <div class="stat-label">Submission Rate</div>
+                    </div>
+                </div>
+            `;
+
+            // Submitted table
+            html += `<div style="margin-top: 2rem;">
+                <h3 style="color: #27ae60; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    ✅ Faculty Who Submitted for ${selectedMonth}
+                    <span style="background: rgba(39, 174, 96, 0.2); padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.9rem;">${submitted.length}</span>
+                </h3>`;
+            html += '<div class="table-container"><table><thead><tr><th>Faculty Name</th><th>Username</th><th>College</th><th>Branch</th><th>Projects</th><th>Email</th></tr></thead><tbody>';
+            
+            if (submitted.length > 0) {
+                submitted.forEach(faculty => {
+                    const projectTitles = faculty.projects.map(p => p.projectTitle).join(', ');
+                    html += `<tr>
+                        <td><strong>${faculty.name}</strong></td>
+                        <td>${faculty.username}</td>
+                        <td>${faculty.college}</td>
+                        <td>${faculty.branch}</td>
+                        <td>
+                            <span class="badge badge-success">${faculty.submissionCount}</span>
+                            ${faculty.submissionCount === 1 ? 'project' : 'projects'}
+                        </td>
+                        <td style="font-size: 0.85rem;">${faculty.email}</td>
+                    </tr>`;
+                });
+            } else {
+                html += '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-secondary);">No submissions yet for this month</td></tr>';
+            }
+            html += '</tbody></table></div></div>';
+
+            // Pending table
+            html += `<div style="margin-top: 2rem;">
+                <h3 style="color: #e74c3c; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    ⚠️ Faculty Pending Submission for ${selectedMonth}
+                    <span style="background: rgba(231, 76, 60, 0.2); padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.9rem;">${pending.length}</span>
+                </h3>`;
+            html += '<div class="table-container"><table><thead><tr><th>Faculty Name</th><th>Username</th><th>College</th><th>Branch</th><th>Email</th><th>Action</th></tr></thead><tbody>';
+            
+            if (pending.length > 0) {
+                pending.forEach(faculty => {
+                    html += `<tr>
+                        <td><strong>${faculty.name}</strong></td>
+                        <td>${faculty.username}</td>
+                        <td>${faculty.college}</td>
+                        <td>${faculty.branch}</td>
+                        <td style="font-size: 0.85rem;">${faculty.email}</td>
+                        <td><button class="btn-action btn-edit" onclick="sendReminder('${faculty.email}', '${faculty.name}', '${selectedMonth}')">📧 Send Reminder</button></td>
+                    </tr>`;
+                });
+            } else {
+                html += '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-secondary);">✅ All faculty have submitted for this month! 🎉</td></tr>';
+            }
+            html += '</tbody></table></div></div>';
+
+            // Add bulk email button for pending
+            if (pending.length > 0) {
+                const pendingEmails = pending.filter(f => f.email && f.email !== 'No email');
+                if (pendingEmails.length > 0) {
+                    html += `
+                        <div style="margin-top: 2rem; padding: 1.5rem; background: #fff3cd; border-radius: 10px; border: 2px solid #ffc107;">
+                            <strong>📧 Bulk Email Reminders for ${selectedMonth}:</strong><br>
+                            <p style="margin: 0.5rem 0; color: #856404;">Send reminder emails to all ${pendingEmails.length} pending faculty members</p>
+                            <button class="btn btn-primary" onclick="sendBulkRemindersForMonth('${selectedMonth}')" style="margin-top: 1rem;">
+                                📧 Send Reminder to All ${pendingEmails.length} Pending Faculty
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+
+            return html;
+        }
+
+        // Send individual reminder with month
+        function sendReminder(email, name, month) {
+            if (!email || email === 'No email') {
+                alert('❌ No email address found for ' + name);
+                return;
+            }
+            
+            const confirmed = confirm(`Send reminder to ${name} for ${month} submission?\n\nEmail: ${email}`);
+            if (confirmed) {
+                alert(`✅ Email reminder sent!\n\nTo: ${name} (${email})\nSubject: Reminder: Research Project Submission for ${month}\n\n(In production, this will use Google Apps Script MailApp to send actual emails)`);
+            }
+        }
+
+        // Send bulk reminders for specific month
+        function sendBulkRemindersForMonth(month) {
+            const reportContent = document.getElementById('reportContent');
+            const pendingTable = reportContent.querySelectorAll('tbody')[1];
+            
+            if (!pendingTable) {
+                alert('❌ No pending faculty found');
+                return;
+            }
+
+            const pendingRows = pendingTable.querySelectorAll('tr');
+            const pendingData = [];
+            
+            pendingRows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 5) {
+                    const name = cells[0].textContent.trim();
+                    const email = cells[4].textContent.trim();
+                    if (email && email !== 'No email') {
+                        pendingData.push({ name, email });
+                    }
+                }
+            });
+
+            if (pendingData.length === 0) {
+                alert('❌ No valid email addresses found');
+                return;
+            }
+
+            const confirmed = confirm(`Send reminder emails to ${pendingData.length} faculty for ${month}?\n\nThis will send emails to:\n${pendingData.map(p => p.name).join('\n')}`);
+            
+            if (confirmed) {
+                alert(`✅ Bulk reminder emails sent!\n\nSent to ${pendingData.length} faculty:\n${pendingData.map(p => `${p.name} (${p.email})`).join('\n')}\n\nFor ${month} submission\n\n(In production, this will use Google Apps Script MailApp)`);
+            }
+        }
+
+        function exportReport() {
+            let filtered = allProjects;
+
+            if (currentUser.role === 'admin') {
+                if (currentUser.college === 'IIST') {
+                    filtered = filtered.filter(p => 
+                        p.college === currentUser.college && p.branch === currentUser.branch
+                    );
+                } else {
+                    filtered = filtered.filter(p => p.college === currentUser.college);
+                }
+            }
+
+            const headers = ['Faculty', 'College', 'Branch', 'Month', 'Domain', 'Title', 'Start Date', 'Expected Completion', 'Status'];
+            const rows = filtered.map(p => [
+                p.facultyName,
+                p.college,
+                p.branch,
+                p.month,
+                p.researchDomain,
+                p.projectTitle,
+                p.projectStartDate,
+                p.expectedClosureDate,
+                p.currentStatus
+            ]);
+
+            let csv = headers.join(',') + '\n';
+            rows.forEach(row => {
+                csv += row.map(cell => `"${cell}"`).join(',') + '\n';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `research_report_${Date.now()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Alert helper
+        function showAlert(elementId, type, message) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        document.getElementById('setupModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSetupModal();
+            }
+        });
+
+        // ========================================
+        // FACULTY PROFILE FUNCTIONS
+        // ========================================
+
+        // Show faculty tab
+        function showFacultyTab(tabName) {
+            // Update tab buttons
+            const submitTab = document.getElementById('facultyTabSubmit');
+            const profileTab = document.getElementById('facultyTabProfile');
+            
+            if (tabName === 'submit') {
+                submitTab.style.borderBottom = '3px solid var(--primary)';
+                submitTab.style.color = 'var(--primary)';
+                profileTab.style.borderBottom = '3px solid transparent';
+                profileTab.style.color = '#666';
+            } else {
+                submitTab.style.borderBottom = '3px solid transparent';
+                submitTab.style.color = '#666';
+                profileTab.style.borderBottom = '3px solid var(--primary)';
+                profileTab.style.color = 'var(--primary)';
+            }
+
+            // Update tab content
+            const submitContent = document.getElementById('faculty-submit');
+            const profileContent = document.getElementById('faculty-profile');
+            
+            if (tabName === 'submit') {
+                submitContent.style.display = 'block';
+                profileContent.style.display = 'none';
+            } else {
+                submitContent.style.display = 'none';
+                profileContent.style.display = 'block';
+                loadFacultyProfile();
+            }
+        }
+
+        // Load faculty profile
+        async function loadFacultyProfile() {
+            if (!currentUser || !currentUser.username) {
+                showAlert('profileAlert', 'error', 'Please login first');
+                return;
+            }
+
+            try {
+                const response = await fetch(SCRIPT_URL + '?action=getFacultyProfile&username=' + currentUser.username);
+                const result = await response.json();
+
+                if (result.success && result.profile) {
+                    const profile = result.profile;
+                    
+                    // Populate form fields
+                    document.getElementById('profileEmail').value = profile.email || '';
+                    document.getElementById('profilePhone').value = profile.phone || '';
+                    document.getElementById('sciWithIist').value = profile.sci_with_iist || 0;
+                    document.getElementById('sciTotal').value = profile.sci_total || 0;
+                    document.getElementById('scopusWithIist').value = profile.scopus_with_iist || 0;
+                    document.getElementById('scopusTotal').value = profile.scopus_total || 0;
+                    document.getElementById('conferenceWithIist').value = profile.conference_with_iist || 0;
+                    document.getElementById('conferenceTotal').value = profile.conference_total || 0;
+                    document.getElementById('patentsWithIist').value = profile.patents_with_iist || 0;
+                    document.getElementById('patentsTotal').value = profile.patents_total || 0;
+                    document.getElementById('fdpWithIist').value = profile.fdp_with_iist || 0;
+                    document.getElementById('fdpTotal').value = profile.fdp_total || 0;
+                    document.getElementById('trainingWithIist').value = profile.training_with_iist || 0;
+                    document.getElementById('trainingTotal').value = profile.training_total || 0;
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showAlert('profileAlert', 'error', '❌ Error loading profile: ' + error.message);
+            }
+        }
+
+        // Save faculty profile
+        async function saveProfile() {
+            if (!currentUser || !currentUser.username) {
+                showAlert('profileAlert', 'error', 'Please login first');
+                return;
+            }
+
+            const profileData = new URLSearchParams();
+            profileData.append('action', 'updateProfile');
+            profileData.append('username', currentUser.username);
+            profileData.append('email', document.getElementById('profileEmail').value);
+            profileData.append('phone', document.getElementById('profilePhone').value);
+            profileData.append('sci_with_iist', document.getElementById('sciWithIist').value);
+            profileData.append('sci_total', document.getElementById('sciTotal').value);
+            profileData.append('scopus_with_iist', document.getElementById('scopusWithIist').value);
+            profileData.append('scopus_total', document.getElementById('scopusTotal').value);
+            profileData.append('conference_with_iist', document.getElementById('conferenceWithIist').value);
+            profileData.append('conference_total', document.getElementById('conferenceTotal').value);
+            profileData.append('patents_with_iist', document.getElementById('patentsWithIist').value);
+            profileData.append('patents_total', document.getElementById('patentsTotal').value);
+            profileData.append('fdp_with_iist', document.getElementById('fdpWithIist').value);
+            profileData.append('fdp_total', document.getElementById('fdpTotal').value);
+            profileData.append('training_with_iist', document.getElementById('trainingWithIist').value);
+            profileData.append('training_total', document.getElementById('trainingTotal').value);
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: profileData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('profileAlert', 'success', '✅ Profile saved successfully!');
+                } else {
+                    showAlert('profileAlert', 'error', '❌ Error: ' + result.message);
+                }
+            } catch (error) {
+                showAlert('profileAlert', 'error', '❌ Error: ' + error.message);
+            }
+        }
+
+        // Change password
+        async function changePasswordFaculty() {
+            if (!currentUser || !currentUser.username) {
+                showAlert('profileAlert', 'error', 'Please login first');
+                return;
+            }
+
+            const currentPassword = document.getElementById('currentPassword').value.trim();
+            const newPassword = document.getElementById('newPassword').value.trim();
+
+            if (!currentPassword || !newPassword) {
+                showAlert('profileAlert', 'error', '❌ Please fill both password fields');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                showAlert('profileAlert', 'error', '❌ New password must be at least 6 characters');
+                return;
+            }
+
+            const passwordData = new URLSearchParams();
+            passwordData.append('action', 'changePassword');
+            passwordData.append('username', currentUser.username);
+            passwordData.append('oldPassword', currentPassword);
+            passwordData.append('newPassword', newPassword);
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: passwordData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('profileAlert', 'success', '✅ Password changed successfully! Please login again with new password.');
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    
+                    // Logout after 2 seconds
+                    setTimeout(() => {
+                        logout();
+                    }, 2000);
+                } else {
+                    showAlert('profileAlert', 'error', '❌ ' + result.message);
+                }
+            } catch (error) {
+                showAlert('profileAlert', 'error', '❌ Error: ' + error.message);
+            }
+        }
+    </script>
+
+    <!-- Footer -->
+    <div class="footer">
+        Created and Developed by IIST Group of Institutions, Indore
+    </div>
+</body>
+</html>
